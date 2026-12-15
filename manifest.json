@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "NYT Sudoku Auto-Clear Candidates",
+  "version": "1.0.0",
+  "description": "When you enter a number on the NYT Sudoku, automatically removes that number from the pencil-mark candidates in the same row, column and box.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.nytimes.com/puzzles/sudoku*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

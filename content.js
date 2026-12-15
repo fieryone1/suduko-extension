@@ -70,9 +70,10 @@
     for (const job of jobs) {
       job.cell.el.click();                       // select the cell
       await raf();
-      const box = candidateMap(board, readCells(board));
-      const fresh = readCells(board).find((c) => c.row === job.cell.row && c.col === job.cell.col);
-      const b = fresh && box.get(fresh);
+      const fresh = readCells(board);
+      const box = candidateMap(board, fresh);
+      const target = fresh.find((c) => c.row === job.cell.row && c.col === job.cell.col);
+      const b = target && box.get(target);
       const btn = b && b.querySelector(`.su-candidate-button[data-candidate="${job.n}"]`);
       if (btn) { btn.dispatchEvent(new MouseEvent('click', { bubbles: true })); await raf(); }
     }
